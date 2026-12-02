@@ -8,7 +8,7 @@ export function SiteShell({ children }) {
       {children}
       <footer className="site-footer">
         <div className="container">
-          <p>Phase 01 · Foundation only</p>
+          <p>Shopify Editions Fall ’26 · Exponential</p>
         </div>
       </footer>
     </div>

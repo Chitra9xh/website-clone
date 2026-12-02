@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+<title id="title">Business details in agentic storefronts — media placeholder</title>
+<desc id="desc">Replace this local illustration with a licensed Shopify reference capture for Business details in agentic storefronts.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7f4ff"/><stop offset="1" stop-color="#e2eee9"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#9a86e9" stop-opacity=".42"/><stop offset="1" stop-color="#9a86e9" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="960" height="600" rx="28" fill="url(#bg)"/>
+<circle cx="760" cy="130" r="250" fill="url(#glow)"/>
+<rect x="96" y="80" width="768" height="440" rx="24" fill="#fff" fill-opacity=".78" stroke="#4b4561" stroke-opacity=".12"/>
+<rect x="132" y="116" width="696" height="54" rx="14" fill="#f0edf7"/>
+<circle cx="160" cy="143" r="8" fill="#9a86e9"/><rect x="185" y="135" width="170" height="14" rx="7" fill="#aca6bb"/>
+<rect x="132" y="202" width="300" height="278" rx="18" fill="#f4f2f8"/>
+<rect x="164" y="236" width="235" height="130" rx="12" fill="#9a86e9" fill-opacity=".22"/>
+<rect x="164" y="390" width="190" height="13" rx="6" fill="#8a8498" fill-opacity=".7"/>
+<rect x="164" y="419" width="220" height="10" rx="5" fill="#b1abba" fill-opacity=".7"/>
+<rect x="464" y="206" width="330" height="22" rx="11" fill="#615b70" fill-opacity=".8"/>
+<rect x="464" y="248" width="286" height="13" rx="6" fill="#aaa4b4"/>
+<rect x="464" y="276" width="250" height="13" rx="6" fill="#c1bcc9"/>
+<rect x="464" y="334" width="142" height="46" rx="23" fill="#9a86e9" fill-opacity=".9"/>
+<rect x="464" y="414" width="300" height="12" rx="6" fill="#b5b0bd" fill-opacity=".65"/>
+<text x="480" y="560" text-anchor="middle" fill="#504a5f" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">ASSET PLACEHOLDER · 16</text>
+</svg>
