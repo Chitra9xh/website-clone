@@ -4,9 +4,9 @@ A greenfield frontend recreation of the Shopify Editions Fall ’26 experience.
 
 - **Reference:** https://www.shopify.com/editions/fall2026
 - **Stack:** React, Vite, JavaScript, vanilla CSS
-- **Phase:** 01 — Project foundation
+- **Phase:** 02 — Global navigation and header
 
-This phase establishes the application shell, architecture, design tokens, responsive CSS baseline, asset placeholders, and project documentation. It intentionally does not implement the reference page's content sections.
+Phase 01 established the application shell, architecture, design tokens, responsive CSS baseline, asset placeholders, and project documentation. Phase 02 replaces the shell header with responsive global navigation while keeping the existing foundation intact. Page content sections remain out of scope until their scheduled phases.
 
 ## Requirements
 
@@ -107,4 +107,4 @@ Place imported source assets under `src/assets/` when they are part of the modul
 
 ## Current status
 
-Phase 01 provides only a minimal application shell and foundational styles. It is not yet a visual recreation of the Shopify Editions page. See `LOGBOOK.md` and `docs/IMPLEMENTATION.md` for project state and next steps.
+Phase 02 adds the responsive global header and section navigation. The page's section content and corresponding anchor targets are not implemented yet. Reference geometry and browser behavior still require local visual comparison. See `docs/IMPLEMENTATION.md` for scope and verification status.
