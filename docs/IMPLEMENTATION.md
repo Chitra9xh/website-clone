@@ -1,72 +1,53 @@
 # Implementation Notes
 
-## Phase 01 scope
+## Foundation and architecture
 
-Included:
-- React application entry point and minimal app shell.
-- Vite configuration.
-- JavaScript ES modules.
-- Vanilla CSS reset, tokens, global styles, and responsive utilities.
-- Reusable layout and UI component starting points.
-- Future section directory placeholders.
-- Data, hooks, and utility directories.
-- Asset placeholders and project documentation.
+Phase 01 established the React/Vite application, JavaScript modules, Vanilla CSS reset/tokens/global styles, responsive utilities, shared `Container`, asset placeholders, and documentation. `src/main.jsx` mounts the app and imports the stylesheet entry point; `src/App.jsx` composes the shell and page sections. Page content lives under `src/sections`, replaceable copy/media/metrics live under `src/data`, shared layout components live under `src/components/layout`, and primitives live under `src/components/ui`.
 
-Excluded:
-- Shopify page sections and page-specific content.
-- Navigation behavior beyond the shell placeholder.
-- Complex animation.
-- API or backend integration.
-- Real product data, statistics, or media assets.
+## Phase 02 — Global navigation
 
-## Architecture
+The existing Header remains the site-wide navigation. It retains the Shopify / Editions identity row, section navigation for all 11 categories, mobile/tablet disclosure, section-label search, Escape handling, and focus behavior.
 
-`src/main.jsx` mounts the React tree and imports global styles. `src/App.jsx` composes the application shell. Shared layout components live in `src/components/layout`; small reusable primitives live in `src/components/ui`. Future page sections are isolated under `src/sections`, grouped by the reference's content categories. Replaceable content belongs in `src/data`; reusable browser logic belongs in `src/hooks`; pure helpers belong in `src/utils`.
+### Mobile navigation scroll lock — Issue #7
 
-## Component conventions
+When the mobile/tablet menu opens, an effect captures the current `window.scrollY` and the original inline styles of `body` and `html`. It fixes the body at the captured offset, sets its width to 100%, compensates for a removed desktop scrollbar when present, and disables document overflow. Effect cleanup restores every captured inline style and returns the window to the captured scroll position. Cleanup runs on menu close, Escape, section navigation, desktop breakpoint crossing, and component unmount. A `matchMedia('(min-width: 64rem)')` listener closes the responsive disclosure when the desktop layout is entered; the legacy `addListener` fallback is retained for older Safari versions.
 
-- Components use PascalCase filenames and named exports.
-- Keep components small and focused.
-- Prefer props for variable content.
-- Avoid storing static content directly in deeply nested markup; move it into data modules when sections are introduced.
-- Use semantic landmarks (`header`, `main`, `footer`, `nav`) and native controls.
-- Add keyboard behavior and visible focus states to interactive controls.
+The mobile menu keeps native links. Opening it focuses the first section link; Escape closes it and returns focus to the menu button. When a mobile section link is selected, the code waits until the lock is removed, updates the fragment, scrolls to the destination, and moves focus to the target. If a future category target does not exist yet, focus returns to the menu trigger. There is no focus trap because this is a navigation disclosure, not a modal dialog. Search does not lock body scrolling.
 
-## Asset conventions
+The fixed-body technique is intended to address iOS Safari behavior that is not reliably handled by `overflow: hidden` alone. It still requires real-device verification across supported iOS releases. The reference header's visual styles were not redesigned for this maintenance fix.
 
-- Use descriptive, lowercase, hyphen-separated names.
-- Prefer modern image formats when source quality and browser support permit.
-- Supply intrinsic dimensions or `aspect-ratio` to reduce layout shift.
-- Use `loading="lazy"` for below-the-fold images; do not lazy-load the primary above-the-fold visual.
-- Video should not autoplay with sound; use poster imagery and defer loading where practical.
-- Record provenance and licensing for downloaded assets.
+## Phase 03 — Hero and Exponential overview (Issue #5)
 
-## Verification
+`src/sections/Hero/Hero.jsx` renders the opening composition: Editions/Fall '26 identification, Exponential label, oversized page title, supporting copy, update message, CTAs, inline SVG connected-network graphic, numbered navigation to the 11 categories, and three metrics. All replaceable strings, category labels, links, and metrics live in `src/data/hero.js`.
 
-Run `npm install`, `npm run dev`, and `npm run build` locally after applying the patch. Check narrow mobile, tablet, laptop, and wide desktop widths. Compare screenshots against the reference and test keyboard navigation, reduced motion, and current Chrome, Firefox, Safari, and Edge. No runtime or browser test is claimed by this foundation patch.
+The source metrics are retained verbatim: 1B+ products in the catalog can get discovered across AI channels; 400M+ shoppers with Shop Pay accounts; and Shopify Payments prevents 12K+ high-risk payments each minute. The network SVG is an illustrative design element, not a live data graph or a proportional visualization. Its important labels and metrics are also available as HTML text.
 
-## Phase 02 — Global navigation and header
+## Phase 04 — Agentic section (Issue #6)
 
-Implemented:
-- Replaced the Phase 01 shell header with the reusable `Header` component.
-- Added the Shopify / Editions identity row, search disclosure, start-for-free destination, and the 11 reference section links.
-- Centralized navigation labels, hash destinations, and external header URLs in `src/data/site.js`.
-- Added a responsive mobile/tablet navigation disclosure with Escape handling, initial focus, focus restoration on Escape, and body-scroll locking while open.
-- Added a compact section search that matches a navigation label and navigates to its corresponding section hash.
-- Kept the existing `SiteShell`, app entry point, design tokens, container primitive, page content, and footer architecture.
+`src/sections/agentic/AgenticSection.jsx` renders the `#agentic` anchor and 16 feature updates in reference order. Titles, concise descriptions, card categories/layout variants, image paths, alt text, and resource links are centralized in `src/data/agentic.js`.
 
-Reference observations:
-- The reference exposes the section order Agentic, Sidekick, Online, Merchandising, Retail, Payments, Operations, Shop, Marketing, Fulfillment, and Developer.
-- The page's accessible content exposes Shopify.com, Editions / Fall ’26, Search, and Start for free as header-level destinations/actions.
-- Start for free resolves to Shopify's admin signup destination.
-- Section links are represented as in-page navigation; the recreated destinations use stable lowercase section IDs.
+Each feature uses a named, local SVG placeholder at `public/assets/images/agentic-*.svg`. These are explicitly placeholder illustrations, not Shopify product screenshots. They provide intrinsic 960×600 dimensions and can be replaced with licensed captures without changing the component/data interface. Feature media is lazy-loaded, asynchronously decoded, and kept inside fixed aspect-ratio media containers. No random external image is hotlinked.
 
-Implementation limits:
-- The uploaded Phase 01 archive contains no Phase 02 / Phase 03 section markup, so the section hash destinations will resolve when the corresponding page sections are implemented. Do not add fabricated content sections to this phase.
-- The reference's exact pixel geometry, logo asset, typography files, sticky behavior, and animation behavior could not be conclusively measured from the text-only reference inspection. Current values are responsive implementation values, not claimed pixel-perfect measurements.
-- The Shopify wordmark is rendered as styled text until a verified, licensed logo asset is added.
-- The search disclosure intentionally matches only the available navigation section labels; it is not a site-wide content search.
+## Design, motion, and progressive enhancement
 
-Verification for this phase:
-- Source-level checks and patch whitespace checks are run against the uploaded archive.
-- A successful build, live responsive inspection, keyboard browser test, and cross-browser test must be confirmed in the user's local environment before claiming them complete.
+The hero uses a near-black `#020519` surface, scoped CSS radial gradients, one inline SVG network, and one restrained pulse animation. `prefers-reduced-motion` disables the pulse and related non-essential transitions. The Agentic section uses a warm light surface and a mixture of feature, wide, and standard card layouts. On narrow screens the layout reorganizes into a single-column sequence rather than scaling down the desktop grid. Existing global header styles remain unchanged; new section styles are isolated in `src/styles/editions.css`.
+
+No animation framework, WebGL library, or additional runtime dependency is introduced. Content remains readable if CSS motion is disabled. The 11-category index is included, but only Agentic is implemented as a page section in this delivery; the remaining category anchors will be populated in later phases.
+
+## Content sources
+
+- Main reference: https://www.shopify.com/editions/fall2026
+- Merchant notes: https://www.shopify.com/news/fall-26-edition-merchant
+- Developer notes: https://www.shopify.com/news/fall-26-edition-developer
+
+Agentic update titles/order and copy were checked against the live indexed reference and official Fall '26 release material. Descriptions are summaries, not new product guarantees. Only known, specific resource destinations are linked from cards; no generic help-center links are fabricated.
+
+## Verification status
+
+Source implementation: assembled against inspected `main` commit `5085fe5a93d402202162e90e44b48d5871479e80`. The baseline was inspected through GitHub's repository API; a shell clone was unavailable in this environment.
+
+Production build: **not run successfully**. The environment did not have Vite installed, and `npm install` timed out because package downloads were unreachable. Run `npm ci` or `npm install` locally, then `npm run build`.
+
+Responsive verification, browser testing, accessibility audit, visual comparison, and performance profiling: **not run**. The width matrix below is a required manual check, not a passed test. No cross-browser compatibility claim is made.
+
+Recommended width matrix: 320, 375, 390, 430, 768, 1024, 1280, 1440, and 1920 CSS pixels. Check horizontal overflow, hero wrapping, SVG cropping/legibility, category navigation, metric stacking, Agentic card order and image sizing, focus visibility, reduced-motion behavior, Escape, menu lock/restore, navigation into Agentic, and desktop breakpoint transitions. Test Chrome, Firefox, Safari, Edge, Android Chrome, and iOS Safari on real devices where available. Record performance metrics only after measuring the production build.

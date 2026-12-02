@@ -2,42 +2,39 @@
 
 ## Status and source of truth
 
-This document records **provisional foundation tokens**, not a claim that every value has been sampled from the live Shopify reference. The reference establishes the visual direction; exact typography, color, spacing, and layout measurements must be validated against screenshots during visual implementation.
+This implementation extends the existing Phase 01/02 design system with the Fall ’26 Exponential opening and Agentic editorial section. It is a practical visual recreation, not a claim that Shopify’s source CSS or exact font files have been extracted. Typography and geometry still require screenshot comparison.
 
 Reference: https://www.shopify.com/editions/fall2026
 
-## Tokens
+## Existing tokens
 
-Tokens are centralized in `src/styles/tokens.css`. Components should consume these variables rather than introduce one-off values.
+Shared layout, spacing, radius, typography, motion, and container values remain in `src/styles/tokens.css`. They are reused by section markup and global navigation. The new sections use a scoped stylesheet, `src/styles/editions.css`, to avoid changing the global header or other future sections.
 
-### Color
+## Color
 
-The current palette is intentionally restrained and provisional: warm off-white canvas, near-black text, muted neutral surfaces, and a single high-contrast accent placeholder. Replace values only after reference sampling.
+- Global navigation: existing neutral canvas and white surface, near-black text.
+- Hero: near-black `#020519`, light text, violet/mint/coral highlights in the network graphic. The dark colors are scoped to `.hero`.
+- Agentic: warm off-white `#f2f0ec` background, white feature cards, dark text, and restrained violet highlights.
 
-### Typography
+## Typography
 
-The system uses a system sans-serif stack as a zero-download fallback. No external font is bundled in this phase. If the reference font is identified and legally usable, add local font files under `src/assets/fonts/`, declare `@font-face`, and retain `font-display: swap`.
+The existing system sans-serif stack remains in place; no external font dependency or download is added. The hero title and Agentic title use fluid `clamp()` scales, tightly tracked display typography, and compact line-height. Replace the fallback only after a reference font has been identified and can be used legally; store any licensed files under `src/assets/fonts/`.
 
-### Layout
+## Layout
 
-- Fluid page gutters use `clamp()`.
-- A centered max-width container provides a predictable content boundary.
-- Type scales use `clamp()` for fluid sizing.
-- Spacing uses a small, named scale.
-- Breakpoints are centralized as CSS custom properties for documentation; media queries use explicit values because custom properties cannot be substituted into media-query conditions.
+- Reuse the centered `.container` and fluid `--container-gutter`.
+- Desktop hero: split title/copy composition, full-width SVG network, numbered category index, and three-column metric row.
+- Mobile hero: single-column story, scalable/cropped SVG band, two-column category list, and stacked metrics.
+- Agentic: two-column editorial grid with feature and wide card spans; single-column layout on narrow screens.
 
-### Motion
+## Motion and accessibility
 
-Motion tokens are defined for later use. No animation system is introduced in this phase. All future non-essential motion must respect `prefers-reduced-motion`.
+The network motion uses one CSS animation on one SVG circle. It is disabled by `prefers-reduced-motion`. The network is illustrative; categories and metrics have HTML text equivalents. Feature placeholder images have explicit dimensions, meaningful alt text, lazy loading, and decoding hints. Header and feature interactions use native links/buttons and retain visible focus styling from the existing foundation.
 
 ## Responsive ranges
 
-- Small screens: up to 39.99rem
-- Medium screens: 40rem to 63.99rem
-- Large screens: 64rem and above
+- Small: up to 39.99rem
+- Intermediate: 40rem to 63.99rem
+- Large: 64rem and above
 
-These are implementation breakpoints, not claims about Shopify's internal breakpoint values.
-
-## Change control
-
-When exact reference measurements become available, update the tokens and this document together. Avoid arbitrary component-level overrides; explain exceptions where necessary.
+These are implementation breakpoints, not claims about Shopify's internal breakpoints.
