@@ -239,3 +239,78 @@
   .spatial-geometry { transform: none; }
   .spatial-environment::before { transform: none; }
 }
+
+
+/* Active section color is inherited by the stage, geometry, and section seams. */
+@property --spatial-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #3988ff;
+}
+.spatial-environment {
+  --spatial-accent: #3988ff;
+  transition: --spatial-accent 760ms cubic-bezier(.22, .72, .18, 1);
+  background:
+    radial-gradient(ellipse at 50% 28%, color-mix(in srgb, var(--spatial-accent) 19%, transparent), transparent 49%),
+    linear-gradient(180deg, rgb(8 11 21 / 0%) 0%, rgb(10 13 24 / 38%) 72%, rgb(5 7 13 / 72%) 100%);
+}
+.spatial-environment[data-spatial-tone="purple"] { --spatial-accent: #9068ff; }
+.spatial-environment[data-spatial-tone="magenta"] { --spatial-accent: #ed4cae; }
+.spatial-environment::after {
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--spatial-accent) 24%, transparent), transparent 68%);
+}
+.spatial-geometry {
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--spatial-accent) 18%, transparent));
+}
+.spatial-stage__plane {
+  border-color: color-mix(in srgb, var(--spatial-accent) 42%, #c2cfef);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 88%),
+    inset 0 -1px 0 rgb(25 32 49 / 8%),
+    0 0 0 1px rgb(7 10 20 / 90%),
+    0 28px 90px rgb(0 0 0 / 30%),
+    0 0 48px color-mix(in srgb, var(--spatial-accent) 13%, transparent);
+}
+.spatial-stage__rim {
+  border-color: color-mix(in srgb, var(--spatial-accent) 36%, #303951);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--spatial-accent) 24%, #303951) 0%,
+    #151b2b 62%, #0b0f19 100%);
+}
+.spatial-environment__frame {
+  border-color: color-mix(in srgb, var(--spatial-accent) 22%, transparent);
+  box-shadow: inset 0 0 35px color-mix(in srgb, var(--spatial-accent) 8%, transparent);
+}
+
+/* Section surfaces share a restrained color wash at their joins; content stays unchanged. */
+.hero {
+  background-image: radial-gradient(ellipse at 50% 0%,
+    color-mix(in srgb, var(--spatial-accent) 17%, transparent), transparent 54%);
+}
+.agentic,
+.sidekick,
+.online {
+  position: relative;
+  isolation: isolate;
+  background-image:
+    radial-gradient(ellipse at 50% 0%,
+      color-mix(in srgb, var(--spatial-accent) 9%, transparent), transparent 46%),
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--spatial-accent) 5%, transparent), transparent 8rem),
+    linear-gradient(0deg,
+      color-mix(in srgb, var(--spatial-accent) 5%, transparent), transparent 8rem);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--spatial-accent) 24%, transparent);
+}
+@media (max-width: 63.99rem) {
+  .spatial-geometry { filter: none; }
+  .spatial-stage__plane {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 88%),
+      0 0 0 1px rgb(7 10 20 / 90%),
+      0 24px 58px rgb(0 0 0 / 34%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spatial-environment { transition: none; }
+  .spatial-geometry { filter: none; }
+}
