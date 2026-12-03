@@ -14,25 +14,44 @@ When the mobile/tablet menu opens, an effect captures the current `window.scroll
 
 The mobile menu keeps native links. Opening it focuses the first section link; Escape closes it and returns focus to the menu button. When a mobile section link is selected, the code waits until the lock is removed, updates the fragment, scrolls to the destination, and moves focus to the target. If a future category target does not exist yet, focus returns to the menu trigger. There is no focus trap because this is a navigation disclosure, not a modal dialog. Search does not lock body scrolling.
 
-The fixed-body technique is intended to address iOS Safari behavior that is not reliably handled by `overflow: hidden` alone. It still requires real-device verification across supported iOS releases. The reference header's visual styles were not redesigned for this maintenance fix.
+The fixed-body technique is intended to address iOS Safari behavior that is not reliably handled by `overflow: hidden` alone. It still requires real-device verification across supported iOS releases.
 
 ## Phase 03 — Hero and Exponential overview (Issue #5)
 
-`src/sections/Hero/Hero.jsx` renders the opening composition: Editions/Fall '26 identification, Exponential label, oversized page title, supporting copy, update message, CTAs, inline SVG connected-network graphic, numbered navigation to the 11 categories, and three metrics. All replaceable strings, category labels, links, and metrics live in `src/data/hero.js`.
-
-The source metrics are retained verbatim: 1B+ products in the catalog can get discovered across AI channels; 400M+ shoppers with Shop Pay accounts; and Shopify Payments prevents 12K+ high-risk payments each minute. The network SVG is an illustrative design element, not a live data graph or a proportional visualization. Its important labels and metrics are also available as HTML text.
+`src/sections/Hero/Hero.jsx` renders the opening composition: Editions/Fall '26 identification, Exponential label, oversized page title, supporting copy, update message, CTAs, inline SVG connected-network graphic, numbered navigation to the 11 categories, and three metrics. Replaceable strings, category labels, links, and metrics live in `src/data/hero.js`.
 
 ## Phase 04 — Agentic section (Issue #6)
 
-`src/sections/agentic/AgenticSection.jsx` renders the `#agentic` anchor and 16 feature updates in reference order. Titles, concise descriptions, card categories/layout variants, image paths, alt text, and resource links are centralized in `src/data/agentic.js`.
+`src/sections/agentic/AgenticSection.jsx` renders the `#agentic` anchor and 16 feature updates in reference order. Titles, concise descriptions, card categories/layout variants, image paths, alt text, and resource links are centralized in `src/data/agentic.js`. Local SVGs are explicitly placeholders, not original Shopify screenshots.
 
-Each feature uses a named, local SVG placeholder at `public/assets/images/agentic-*.svg`. These are explicitly placeholder illustrations, not Shopify product screenshots. They provide intrinsic 960×600 dimensions and can be replaced with licensed captures without changing the component/data interface. Feature media is lazy-loaded, asynchronously decoded, and kept inside fixed aspect-ratio media containers. No random external image is hotlinked.
+## Phase 05 — Sidekick and Online editorial sections
 
-## Design, motion, and progressive enhancement
+`src/sections/sidekick/SidekickSection.jsx` and `src/sections/online/OnlineSection.jsx` retain their editorial layouts and centralized content. Existing media references, captions, and resource links are preserved.
 
-The hero uses a near-black `#020519` surface, scoped CSS radial gradients, one inline SVG network, and one restrained pulse animation. `prefers-reduced-motion` disables the pulse and related non-essential transitions. The Agentic section uses a warm light surface and a mixture of feature, wide, and standard card layouts. On narrow screens the layout reorganizes into a single-column sequence rather than scaling down the desktop grid. Existing global header styles remain unchanged; new section styles are isolated in `src/styles/editions.css`.
+## Phase 06 — 3D spatial environment (Issue #14)
 
-No animation framework, WebGL library, or additional runtime dependency is introduced. Content remains readable if CSS motion is disabled. The 11-category index is included, but only Agentic is implemented as a page section in this delivery; the remaining category anchors will be populated in later phases.
+Implemented on branch `3d-ui-only`, based on `a52e756685c6597b9274e45b050272430f22c2ce`.
+
+### Changed files
+- `src/App.jsx`: wraps the existing main content in the spatial presentation stage.
+- `src/components/layout/SpatialStage.jsx` (new): reusable stage and decorative inline SVG geometry; SVG is aria-hidden.
+- `src/styles/spatial.css` (new): CSS perspective, rotated presentation plane, edge/rim depth, ambient wireframe, floor glow, dark persistent header treatment, and responsive/reduced-motion fallback.
+- `src/styles/global.css`: sets the global canvas to near-black while retaining existing layout/navigation rules.
+- `docs/IMPLEMENTATION.md`: records scope and verification status.
+
+### Technical decisions
+- CSS 3D transforms and SVG only; no new dependencies or WebGL.
+- Existing Hero, Agentic, Sidekick, Online components, copy, data, media paths, and links remain unchanged.
+- The page content remains semantic HTML; decorative SVG geometry is hidden from assistive technology.
+- Desktop stage uses a shallow `rotateX(2.1deg) rotateY(-.65deg)` inside an 1800px perspective context to avoid extreme distortion over a long scrolling document.
+- At tablet/mobile widths the stage transform is removed to prioritize readable content and prevent transform-driven horizontal overflow.
+- Reduced-motion users receive an untransformed stage; global reduced-motion rules continue to suppress animation.
+
+### Verification
+- Repository and branch baseline were inspected through GitHub API. Branch head matched the expected SHA before implementation.
+- Production build: **not executed in this environment**; do not treat as passed.
+- Browser screenshot capture, responsive viewport checks, accessibility audit, and performance profiling: **not executed**.
+- Manual follow-up: run `npm ci && npm run build`; inspect at 320, 390, 768, 1024, 1440, and 1920 CSS px; verify anchor scrolling with sticky header, menu disclosure, no horizontal overflow, and reduced-motion behavior.
 
 ## Content sources
 
@@ -40,14 +59,4 @@ No animation framework, WebGL library, or additional runtime dependency is intro
 - Merchant notes: https://www.shopify.com/news/fall-26-edition-merchant
 - Developer notes: https://www.shopify.com/news/fall-26-edition-developer
 
-Agentic update titles/order and copy were checked against the live indexed reference and official Fall '26 release material. Descriptions are summaries, not new product guarantees. Only known, specific resource destinations are linked from cards; no generic help-center links are fabricated.
-
-## Verification status
-
-Source implementation: assembled against inspected `main` commit `5085fe5a93d402202162e90e44b48d5871479e80`. The baseline was inspected through GitHub's repository API; a shell clone was unavailable in this environment.
-
-Production build: **not run successfully**. The environment did not have Vite installed, and `npm install` timed out because package downloads were unreachable. Run `npm ci` or `npm install` locally, then `npm run build`.
-
-Responsive verification, browser testing, accessibility audit, visual comparison, and performance profiling: **not run**. The width matrix below is a required manual check, not a passed test. No cross-browser compatibility claim is made.
-
-Recommended width matrix: 320, 375, 390, 430, 768, 1024, 1280, 1440, and 1920 CSS pixels. Check horizontal overflow, hero wrapping, SVG cropping/legibility, category navigation, metric stacking, Agentic card order and image sizing, focus visibility, reduced-motion behavior, Escape, menu lock/restore, navigation into Agentic, and desktop breakpoint transitions. Test Chrome, Firefox, Safari, Edge, Android Chrome, and iOS Safari on real devices where available. Record performance metrics only after measuring the production build.
+Product media placeholders are not represented as original Shopify product screenshots. No new product claims or sections were added.
