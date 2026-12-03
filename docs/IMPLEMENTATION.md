@@ -77,3 +77,21 @@ Implemented on branch `3d-ui-only`, based on `a52e756685c6597b9274e45b050272430f
 - Production build: **not executed**; not claimed as passed.
 - Browser screenshot capture, responsive viewport checks, accessibility audit, and performance profiling: **not executed**.
 - Manual follow-up: run `npm ci && npm run build`; inspect at 320, 390, 768, 1024, 1440, and 1920 CSS px; verify anchor scrolling with sticky header, menu disclosure, no horizontal overflow, and reduced-motion behavior.
+
+
+## Phase 07 — Spatial depth refinement (Issue #16)
+
+Continued the existing 3D environment on `3d-ui-only`, starting from the previously merged Phase 06 implementation.
+
+### Visual changes
+- Strengthened the stage's shallow perspective and separation from the environment using a deeper shadow, refined rim thickness, and a small positive Z offset.
+- Added a receding perspective grid, distant framing planes, an atmospheric backplane, and a low-contrast foreground floor edge to establish background, middle-ground, and foreground layers.
+- Expanded the SVG wireframe into a connected geometry field with linked nodes, small luminous points, and restrained technical panel linework.
+- Used separate opacity, blur, scale, and depth treatments so the environmental geometry sits behind the central plane rather than competing with its content.
+- Kept tablet/mobile perspective conservative and removed depth transforms where they could interfere with readability; reduced-motion mode removes the stage/environment transforms.
+
+### Scope and verification
+- No new sections, page copy, functionality, or dependencies were added.
+- Existing section components and their content were not changed.
+- The reference video was not present as an accessible attachment in this task context, so exact frame-by-frame matching cannot be claimed. The refinement follows the existing dark technical environment rather than replacing it with a generic 3D template.
+- Build and browser rendering checks have not been run in this environment. Verify `npm ci && npm run build`, then inspect the stage at desktop, tablet, and mobile widths before merging.
