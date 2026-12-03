@@ -3,7 +3,7 @@
   --online-ink: #17151d;
   --online-muted: #69666f;
   --online-line: #d7d3cc;
-  --online-accent: #2d6b52;
+  --online-accent: #d947a4;
   color: var(--online-ink);
   background: #f4f1eb;
   padding-block: clamp(4.5rem, 9vw, 9rem);
