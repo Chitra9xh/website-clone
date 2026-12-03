@@ -195,7 +195,7 @@
 }
 .spatial-environment__foreground {
   position: absolute;
-  z-index: 2;
+  z-index: 0;
   right: -8%;
   bottom: -4rem;
   left: -8%;
