@@ -110,3 +110,24 @@ In GitHub, open **Settings → Pages → Build and deployment** and set **Source
 
 ### Deployment verification
 The workflow must complete both the build and deploy jobs successfully before the Pages URL is considered live. Expected project URL: `https://chitra9xh.github.io/website-clone/`. A successful workflow run is still followed by a browser check of the homepage, CSS, SVG assets, and deep links. The repository Pages source setting and live deployment cannot be changed/confirmed from the file-editing integration alone.
+
+
+## Phase 08 — Section-integrated spatial color transitions (Issue #18)
+
+### Existing section integration
+- Kept the existing Hero, Agentic, Sidekick, and Online sections inside the same central `.spatial-stage__plane`; no new sections or content were introduced.
+- Added spatial tone metadata to those existing section roots so the stage can follow the section crossing the center viewing band.
+- The stage's perspective transforms remain fixed while its ambient color, rim, plane edge, and environmental wireframe shift with the active section.
+- Electric blue is used for the Exponential/Hero and Agentic surfaces, purple for Sidekick, and magenta/pink for Online.
+- Merchandising, Retail, and Payments remain unimplemented placeholders in this repository and were intentionally not added or styled as rendered sections.
+
+### Motion and responsive behavior
+- Section activation uses a narrow IntersectionObserver viewing band rather than scroll-driven per-frame animation.
+- Color interpolation is handled through a registered CSS color custom property; reduced-motion disables the transition.
+- Existing tablet/mobile stage transforms remain conservative; environmental glow and geometry are reduced at smaller widths.
+- Section backgrounds receive subtle matching color washes at their joins to soften transitions without changing their content or layout.
+
+### Verification
+- GitHub Actions production build and Pages deployment are triggered by the latest branch push; final run result is pending.
+- Browser visual inspection at desktop, tablet, and mobile widths remains required.
+- The reference video was not available as an inspectable attachment in this task context; the changes are based on the supplied color direction and current project structure, not a claimed frame-accurate comparison.
