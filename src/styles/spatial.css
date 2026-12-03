@@ -283,13 +283,13 @@
 }
 
 /* Section surfaces share a restrained color wash at their joins; content stays unchanged. */
-.hero {
+.spatial-stage__plane .hero {
   background-image: radial-gradient(ellipse at 50% 0%,
     color-mix(in srgb, var(--spatial-accent) 17%, transparent), transparent 54%);
 }
-.agentic,
-.sidekick,
-.online {
+.spatial-stage__plane .agentic,
+.spatial-stage__plane .sidekick,
+.spatial-stage__plane .online {
   position: relative;
   isolation: isolate;
   background-image:
