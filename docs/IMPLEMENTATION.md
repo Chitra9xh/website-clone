@@ -51,3 +51,29 @@ Production build: **not run successfully**. The environment did not have Vite in
 Responsive verification, browser testing, accessibility audit, visual comparison, and performance profiling: **not run**. The width matrix below is a required manual check, not a passed test. No cross-browser compatibility claim is made.
 
 Recommended width matrix: 320, 375, 390, 430, 768, 1024, 1280, 1440, and 1920 CSS pixels. Check horizontal overflow, hero wrapping, SVG cropping/legibility, category navigation, metric stacking, Agentic card order and image sizing, focus visibility, reduced-motion behavior, Escape, menu lock/restore, navigation into Agentic, and desktop breakpoint transitions. Test Chrome, Firefox, Safari, Edge, Android Chrome, and iOS Safari on real devices where available. Record performance metrics only after measuring the production build.
+
+
+## Phase 06 — 3D spatial environment (Issue #14)
+
+Implemented on branch `3d-ui-only`, based on `a52e756685c6597b9274e45b050272430f22c2ce`.
+
+### Changed files
+- `src/App.jsx`: wraps the existing main content in the spatial presentation stage.
+- `src/components/layout/SpatialStage.jsx` (new): reusable stage and decorative inline SVG geometry; SVG is aria-hidden.
+- `src/styles/spatial.css` (new): CSS perspective, rotated presentation plane, edge/rim depth, ambient wireframe, floor glow, dark persistent header treatment, and responsive/reduced-motion fallback.
+- `src/styles/global.css`: sets the global canvas to near-black while retaining the existing global layout and navigation rules.
+- `docs/IMPLEMENTATION.md`: records scope and verification status.
+
+### Technical decisions
+- CSS 3D transforms and SVG only; no new dependencies or WebGL.
+- Existing Hero, Agentic, Sidekick, Online components, copy, data, media paths, and links remain unchanged.
+- Page content remains semantic HTML; decorative SVG geometry is hidden from assistive technology.
+- Desktop stage uses a shallow `rotateX(2.1deg) rotateY(-.65deg)` inside an 1800px perspective context to avoid extreme distortion over a long scrolling document.
+- At tablet/mobile widths the stage transform is removed to prioritize readable content and prevent transform-driven horizontal overflow.
+- Reduced-motion users receive an untransformed stage; existing reduced-motion rules continue to suppress animation.
+
+### Verification
+- Repository and branch baseline were inspected through GitHub API. Branch head matched the expected SHA before implementation.
+- Production build: **not executed**; not claimed as passed.
+- Browser screenshot capture, responsive viewport checks, accessibility audit, and performance profiling: **not executed**.
+- Manual follow-up: run `npm ci && npm run build`; inspect at 320, 390, 768, 1024, 1440, and 1920 CSS px; verify anchor scrolling with sticky header, menu disclosure, no horizontal overflow, and reduced-motion behavior.
