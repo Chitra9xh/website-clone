@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import '../../styles/spatial.css';
 
 function SpatialGeometry() {
@@ -5,16 +6,16 @@ function SpatialGeometry() {
     <svg className="spatial-geometry" viewBox="0 0 1600 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="spatial-wire" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#6679bd" stopOpacity=".04" />
-          <stop offset=".5" stopColor="#8ca7df" stopOpacity=".5" />
-          <stop offset="1" stopColor="#a58bd7" stopOpacity=".05" />
+          <stop offset="0" stopColor="var(--spatial-accent)" stopOpacity=".04" />
+          <stop offset=".5" stopColor="var(--spatial-accent)" stopOpacity=".5" />
+          <stop offset="1" stopColor="var(--spatial-accent)" stopOpacity=".05" />
         </linearGradient>
         <linearGradient id="spatial-wire-dim" x1="0" y1="0" x2="0" y2="1">
-          <stop stopColor="#91a8e0" stopOpacity=".32" />
+          <stop stopColor="var(--spatial-accent)" stopOpacity=".32" />
           <stop offset="1" stopColor="#91a8e0" stopOpacity="0" />
         </linearGradient>
         <radialGradient id="spatial-orb">
-          <stop stopColor="#8199dc" stopOpacity=".24" />
+          <stop stopColor="var(--spatial-accent)" stopOpacity=".24" />
           <stop offset="1" stopColor="#8199dc" stopOpacity="0" />
         </radialGradient>
       </defs>
@@ -42,13 +43,13 @@ function SpatialGeometry() {
       </g>
 
       {/* Connected geometry nodes */}
-      <g fill="none" stroke="#8ea8e5" strokeWidth="1" opacity=".42">
+      <g fill="none" stroke="var(--spatial-accent)" strokeWidth="1" opacity=".42">
         <path d="M360 160 520 360 790 320 1000 520 1240 130 1320 530" />
         <path d="M520 360 520 560 790 720 1000 520 1000 720 1320 530" />
         <path d="M360 160 520 560 680 820 1000 720 1160 900" />
         <path d="M790 320 840 520 1000 720 1240 830" />
       </g>
-      <g fill="#a9c0f2">
+      <g fill="var(--spatial-accent)">
         {[[360,160],[790,320],[1240,130],[520,560],[1000,720],[1320,530],[680,820],[1160,900]].map(([cx,cy],i) => (
           <g key={i}>
             <circle cx={cx} cy={cy} r="13" fill="url(#spatial-orb)" opacity=".9" />
@@ -56,7 +57,7 @@ function SpatialGeometry() {
           </g>
         ))}
       </g>
-      <g fill="none" stroke="#a9c0f2" strokeWidth="1" opacity=".22">
+      <g fill="none" stroke="var(--spatial-accent)" strokeWidth="1" opacity=".22">
         <path d="M290 70h140v90H290zM1170 80h150v100h-150zM1310 720h110v80h-110z" />
         <path d="M300 85h48m-48 12h82m-82 12h60M1182 96h90m-90 12h54m-54 12h74M1322 736h68m-68 12h42" />
       </g>
@@ -65,6 +66,35 @@ function SpatialGeometry() {
 }
 
 export function SpatialStage({ children }) {
+  useEffect(() => {
+    const environment = document.querySelector('.spatial-environment');
+    const sections = environment?.querySelectorAll('[data-spatial-tone]');
+    if (!environment || !sections?.length) return undefined;
+
+    environment.dataset.spatialTone = sections[0].dataset.spatialTone;
+
+    const observer = new IntersectionObserver((entries) => {
+      const active = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => {
+          const ratioDifference = b.intersectionRatio - a.intersectionRatio;
+          if (Math.abs(ratioDifference) > 0.01) return ratioDifference;
+          const viewportCenter = window.innerHeight / 2;
+          return Math.abs(a.boundingClientRect.top + a.boundingClientRect.height / 2 - viewportCenter)
+            - Math.abs(b.boundingClientRect.top + b.boundingClientRect.height / 2 - viewportCenter);
+        })[0];
+
+      if (active) environment.dataset.spatialTone = active.target.dataset.spatialTone;
+    }, {
+      root: null,
+      rootMargin: '-44% 0px -44% 0px',
+      threshold: 0,
+    });
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="spatial-environment">
       <div className="spatial-environment__backplane" aria-hidden="true">
