@@ -2,6 +2,9 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
+  // GitHub Pages serves this repository below /website-clone/ rather than /.
+  // Keep local development and preview at the normal root path.
+  base: process.env.GITHUB_PAGES === 'true' ? '/website-clone/' : '/',
   plugins: [react()],
   server: {
     host: '127.0.0.1',

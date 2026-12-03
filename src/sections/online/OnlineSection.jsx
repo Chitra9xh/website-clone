@@ -98,7 +98,7 @@ function RolloutsFeature() {
 
 export function OnlineSection() {
   return (
-    <section id="online" className="online" aria-labelledby="online-title">
+    <section id="online" className="online" data-spatial-tone="magenta" aria-labelledby="online-title">
       <Container className="online__inner">
         <header className="online__header">
           <p className="online-kicker">{onlineContent.eyebrow}</p>

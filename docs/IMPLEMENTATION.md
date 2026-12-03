@@ -77,3 +77,57 @@ Implemented on branch `3d-ui-only`, based on `a52e756685c6597b9274e45b050272430f
 - Production build: **not executed**; not claimed as passed.
 - Browser screenshot capture, responsive viewport checks, accessibility audit, and performance profiling: **not executed**.
 - Manual follow-up: run `npm ci && npm run build`; inspect at 320, 390, 768, 1024, 1440, and 1920 CSS px; verify anchor scrolling with sticky header, menu disclosure, no horizontal overflow, and reduced-motion behavior.
+
+
+## Phase 07 — Spatial depth refinement (Issue #16)
+
+Continued the existing 3D environment on `3d-ui-only`, starting from the previously merged Phase 06 implementation.
+
+### Visual changes
+- Strengthened the stage's shallow perspective and separation from the environment using a deeper shadow, refined rim thickness, and a small positive Z offset.
+- Added a receding perspective grid, distant framing planes, an atmospheric backplane, and a low-contrast foreground floor edge to establish background, middle-ground, and foreground layers.
+- Expanded the SVG wireframe into a connected geometry field with linked nodes, small luminous points, and restrained technical panel linework.
+- Used separate opacity, blur, scale, and depth treatments so the environmental geometry sits behind the central plane rather than competing with its content.
+- Kept tablet/mobile perspective conservative and removed depth transforms where they could interfere with readability; reduced-motion mode removes the stage/environment transforms.
+
+### Scope and verification
+- No new sections, page copy, functionality, or dependencies were added.
+- Existing section components and their content were not changed.
+- The reference video was not present as an accessible attachment in this task context, so exact frame-by-frame matching cannot be claimed. The refinement follows the existing dark technical environment rather than replacing it with a generic 3D template.
+- Build and browser rendering checks have not been run in this environment. Verify `npm ci && npm run build`, then inspect the stage at desktop, tablet, and mobile widths before merging.
+
+
+## GitHub Pages hosting
+
+### Deployment setup
+- The Pages build is handled by `.github/workflows/deploy-pages.yml` on pushes to `3d-ui-only` and by manual workflow dispatch.
+- GitHub Actions builds the Vite app with `GITHUB_PAGES=true`, producing repository-base-aware output at `/website-clone/`; local development and preview continue to use `/`.
+- Public Agentic SVGs use `import.meta.env.BASE_URL` so their URLs include the repository path when deployed.
+- The workflow uploads `dist/` as a Pages artifact and deploys it with the official GitHub Pages Actions.
+
+### One-time repository setting
+In GitHub, open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**. A branch-based Pages source will not run this workflow. Ensure Actions are allowed for the repository.
+
+### Deployment verification
+The workflow must complete both the build and deploy jobs successfully before the Pages URL is considered live. Expected project URL: `https://chitra9xh.github.io/website-clone/`. A successful workflow run is still followed by a browser check of the homepage, CSS, SVG assets, and deep links. The repository Pages source setting and live deployment cannot be changed/confirmed from the file-editing integration alone.
+
+
+## Phase 08 — Section-integrated spatial color transitions (Issue #18)
+
+### Existing section integration
+- Kept the existing Hero, Agentic, Sidekick, and Online sections inside the same central `.spatial-stage__plane`; no new sections or content were introduced.
+- Added spatial tone metadata to those existing section roots so the stage can follow the section crossing the center viewing band.
+- The stage's perspective transforms remain fixed while its ambient color, rim, plane edge, and environmental wireframe shift with the active section.
+- Electric blue is used for the Exponential/Hero and Agentic surfaces, purple for Sidekick, and magenta/pink for Online.
+- Merchandising, Retail, and Payments remain unimplemented placeholders in this repository and were intentionally not added or styled as rendered sections.
+
+### Motion and responsive behavior
+- Section activation uses a narrow IntersectionObserver viewing band rather than scroll-driven per-frame animation.
+- Color interpolation is handled through a registered CSS color custom property; reduced-motion disables the transition.
+- Existing tablet/mobile stage transforms remain conservative; environmental glow and geometry are reduced at smaller widths.
+- Section backgrounds receive subtle matching color washes at their joins to soften transitions without changing their content or layout.
+
+### Verification
+- GitHub Actions production build and Pages deployment are triggered by the latest branch push; final run result is pending.
+- Browser visual inspection at desktop, tablet, and mobile widths remains required.
+- The reference video was not available as an inspectable attachment in this task context; the changes are based on the supplied color direction and current project structure, not a claimed frame-accurate comparison.

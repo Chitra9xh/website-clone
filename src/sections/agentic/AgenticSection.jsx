@@ -27,7 +27,7 @@ function AgenticFeatureCard({ feature, index }) {
 
 export function AgenticSection() {
   const content = agenticContent;
-  return <section id="agentic" className="agentic" aria-labelledby="agentic-title">
+  return <section id="agentic" className="agentic" data-spatial-tone="electric-blue" aria-labelledby="agentic-title">
     <Container className="agentic__inner">
       <header className="agentic__header">
         <div><p className="agentic__eyebrow">{content.eyebrow}</p><h2 id="agentic-title">Agentic<span aria-hidden="true">.</span></h2></div>
