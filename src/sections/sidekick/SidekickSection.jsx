@@ -78,7 +78,7 @@ function UpdateRow({ feature, index }) {
 
 export function SidekickSection() {
   return (
-    <section id="sidekick" className="sidekick" aria-labelledby="sidekick-title">
+    <section id="sidekick" className="sidekick" data-spatial-tone="purple" aria-labelledby="sidekick-title">
       <Container className="sidekick__inner">
         <header className="sidekick__header">
           <div className="sidekick__identity">
