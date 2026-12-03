@@ -47,7 +47,7 @@ function MetricCard({ metric, index }) {
 export function Hero() {
   const content = heroContent;
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section className="hero" data-spatial-tone="electric-blue" aria-labelledby="hero-title">
       <Container className="hero__inner">
         <div className="hero__topline">
           <p className="hero__edition"><span>EDITIONS</span><strong>FALL ’26</strong></p>
