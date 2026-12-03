@@ -1,4 +1,4 @@
-import './spatial.css';
+import '../../styles/spatial.css';
 
 function SpatialGeometry() {
   return (
