@@ -95,3 +95,18 @@ Continued the existing 3D environment on `3d-ui-only`, starting from the previou
 - Existing section components and their content were not changed.
 - The reference video was not present as an accessible attachment in this task context, so exact frame-by-frame matching cannot be claimed. The refinement follows the existing dark technical environment rather than replacing it with a generic 3D template.
 - Build and browser rendering checks have not been run in this environment. Verify `npm ci && npm run build`, then inspect the stage at desktop, tablet, and mobile widths before merging.
+
+
+## GitHub Pages hosting
+
+### Deployment setup
+- The Pages build is handled by `.github/workflows/deploy-pages.yml` on pushes to `3d-ui-only` and by manual workflow dispatch.
+- GitHub Actions builds the Vite app with `GITHUB_PAGES=true`, producing repository-base-aware output at `/website-clone/`; local development and preview continue to use `/`.
+- Public Agentic SVGs use `import.meta.env.BASE_URL` so their URLs include the repository path when deployed.
+- The workflow uploads `dist/` as a Pages artifact and deploys it with the official GitHub Pages Actions.
+
+### One-time repository setting
+In GitHub, open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**. A branch-based Pages source will not run this workflow. Ensure Actions are allowed for the repository.
+
+### Deployment verification
+The workflow must complete both the build and deploy jobs successfully before the Pages URL is considered live. Expected project URL: `https://chitra9xh.github.io/website-clone/`. A successful workflow run is still followed by a browser check of the homepage, CSS, SVG assets, and deep links. The repository Pages source setting and live deployment cannot be changed/confirmed from the file-editing integration alone.
